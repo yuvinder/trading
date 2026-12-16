@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NSE Early & Mid-Stage Breakout Screener (Dec 2026)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    h1 { margin: 0 0 6px 0; font-size: 1.45rem; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    input, select {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--blue); }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .kpi h3 { margin: 0 0 4px 0; font-size: 0.78rem; color: var(--muted); text-transform: uppercase; }
+    .kpi p { margin: 0; font-size: 0.98rem; font-weight: 600; color: var(--blue); }
+    .table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 14px; border-bottom: 1px solid var(--border); font-size: 0.88rem; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: rgba(15, 23, 42, 0.5); }
+    tr:hover { background: rgba(56, 189, 248, 0.06); }
+    .badge { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+    .b-init { background: rgba(245, 158, 11, 0.16); color: var(--amber); }
+    .b-mid { background: rgba(16, 185, 129, 0.16); color: var(--green); }
+    .price { font-weight: 700; color: #fff; white-space: nowrap; }
+    .note { margin-top: 16px; font-size: 0.78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>NSE Initial &amp; Mid-Stage Pharma/CDMO Watchlist</h1>
+    <div class="subtitle">Sub-&#8377;1,000 setups in Stage-1 Accumulation or Early Stage-2 Breakout (Dec 2026)</div>
+
+    <div class="grid-cards">
+      <div class="kpi">
+        <h3>Initial Stage Signal</h3>
+        <p>Price &gt; 20W EMA + Monthly RSI crossing 50–55</p>
+      </div>
+      <div class="kpi">
+        <h3>Mid-Stage Signal</h3>
+        <p>Box Breakout on &gt;2x Volume + RSI &gt; 60</p>
+      </div>
+      <div class="kpi">
+        <h3>Fundamental Trigger</h3>
+        <p>QoQ Margin Expansion &amp; Plant Approvals</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search stock or catalyst..." onkeyup="filterTable()" />
+      <select id="stageFilter" onchange="filterTable()">
+        <option value="ALL">All Stages</option>
+        <option value="Initial Stage">Initial Stage (Base / Turnaround)</option>
+        <option value="Mid-Stage">Mid-Stage (Early Breakout)</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Stage</th>
+            <th>CMP (&#8377;)</th>
+            <th>Chart Structure</th>
+            <th>Turnaround / Growth Catalyst</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      *Prices are approximate NSE quotes as of mid-December 2026 for educational screening only, not investment advice.
+    </div>
+  </div>
+
+  <script>
+    const stocks = [
+      {
+        symbol: "SYNGENE",
+        stage: "Initial Stage",
+        price: "443",
+        chart: "Stage-1 Base near 52W low; heavy MF accumulation (27.1%)",
+        catalyst: "CRO/Biologics laggard waiting for global R&D spend recovery; contrarian base entry"
+      },
+      {
+        symbol: "BIOCON",
+        stage: "Initial Stage",
+        price: "411",
+        chart: "Bottoming structure; reclaiming 200-DMA with RSI ~54",
+        catalyst: "US FDA & EU approvals for Pertuzumab cancer biosimilar + debt reduction"
+      },
+      {
+        symbol: "CONCORDBIO",
+        stage: "Mid-Stage",
+        price: "604",
+        chart: "Bouncing from ₹494 base toward ₹808 resistance; P/E ~45x",
+        catalyst: "Debt-free fermentation API/CDMO; Q2 FY27 sales +26% YoY with 35% OPM"
+      },
+      {
+        symbol: "SOLARA",
+        stage: "Mid-Stage",
+        price: "658",
+        chart: "Tight ₹630–₹750 consolidation box after rebounding off ₹425 low",
+        catalyst: "Pure-play API margin recovery and balance-sheet cleanup"
+      },
+      {
+        symbol: "SUPRIYA",
+        stage: "Mid-Stage",
+        price: "705",
+        chart: "Higher-low weekly structure digesting prior move",
+        catalyst: "Backward-integrated niche APIs + new CDMO contract ramp-up"
+      },
+      {
+        symbol: "PPLPHARMA",
+        stage: "Mid-Stage",
+        price: "265",
+        chart: "Fresh 52-week high breakout (₹132–₹266 range) on rising volume",
+        catalyst: "Q2 FY27 CDMO revenue +39% YoY; operating margins expanding (10.5% to 15.1%)"
+      }
+    ];
+
+    function renderTable(data) {
+      document.getElementById("tableBody").innerHTML = data.map(s => `
+        <tr>
+          <td><strong>${s.symbol}</strong></td>
+          <td><span class="badge ${s.stage === 'Initial Stage' ? 'b-init' : 'b-mid'}">${s.stage}</span></td>
+          <td class="price">&#8377;${s.price}</td>
+          <td>${s.chart}</td>
+          <td>${s.catalyst}</td>
+        </tr>
+      `).join("");
+    }
+
+    function filterTable() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const st = document.getElementById("stageFilter").value;
+      renderTable(stocks.filter(s =>
+        (st === "ALL" || s.stage === st) &&
+        Object.values(s).some(v => v.toLowerCase().includes(q))
+      ));
+    }
+
+    renderTable(stocks);
+  </script>
+</body>
+</html>
